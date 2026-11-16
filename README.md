@@ -39,4 +39,4 @@ windytranslate translate en fr "Where is the train station?"
 
 This package's code is Apache-2.0. Hosted API: early access, free in beta,
 [windytranslate.com/api](https://windytranslate.com/api). Examples and a
-Docker self-host server: [windytranslate-examples](https://github.com/sneakyfree/windytranslate-examples).
+Docker self-host server: [windy-translate-examples](https://github.com/sneakyfree/windy-translate-examples).

@@ -7,7 +7,7 @@ name: Release to PyPI
 #   https://pypi.org/manage/account/publishing/ -> Add a new pending publisher -> GitHub
 #     PyPI project name: windytranslate
 #     owner:             sneakyfree
-#     repository:        windytranslate-python
+#     repository:        windy-translate-python (renamed 2026-11-18; was windytranslate-python)
 #     workflow:          release.yml
 #     environment:       pypi
 #

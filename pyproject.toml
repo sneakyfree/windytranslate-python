@@ -27,7 +27,7 @@ test = ["pyyaml==6.0.2"]  # tests/test_ci_workflows.py parses the CI workflows
 Homepage = "https://windytranslate.com"
 Models = "https://windytranslate.com/models"
 Licensing = "https://windytranslate.com/licensing"
-Source = "https://github.com/sneakyfree/windytranslate-python"
+Source = "https://github.com/sneakyfree/windy-translate-python"
 
 [project.scripts]
 windytranslate = "windytranslate.cli:main"
