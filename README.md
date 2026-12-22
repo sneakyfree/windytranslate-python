@@ -37,6 +37,6 @@ windytranslate translate en fr "Where is the train station?"
   sentences when a paragraph is one input.
 - Everything runs on your machine after the model download. No key, no account.
 
-This package's code is Apache-2.0. Hosted API: early access, free in beta,
-[windytranslate.com/api](https://windytranslate.com/api). Examples and a
+This package's code is Apache-2.0. A hosted API is planned and not live yet:
+[windytranslate.com/api](https://windytranslate.com/api) has a waitlist. Examples and a
 Docker self-host server: [windytranslate-examples](https://github.com/sneakyfree/windytranslate-examples).

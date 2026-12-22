@@ -13,11 +13,11 @@ The owner's gates before any big marketing push, in order: (1) the owner and a f
 
 Honest state (2026-11-09): version 0.1.0 is on PyPI (published 2026-10-01; its source matches main). It lists open models from the windytranslate.com catalogue and runs them locally. No release is planned right now. Publishing is manual only (release.yml, run by hand from a v* tag).
 
-- [ ] Rename this repo windytranslate-python -> windy-translate-python (repos named like their team): first count every reference to the old name (CI lists, scripts, site links, uptime checks, docs), then rename in a planned batch with a before/after check; GitHub redirects the old URL. The PyPI package keeps the name windytranslate. · OWNER Windy Translate · ADDED 2026-11-06 · DUE none (PARKED, Wave 1) · STATUS PARKED 2026-11-17: the 2026-11-18 window was cancelled before anything ran · SOURCE owner decision 2026-11-06
+- [ ] Rename this repo windytranslate-python -> windy-translate-python (repos named like their team): first count every reference to the old name (CI lists, scripts, site links, uptime checks, docs), then rename in a planned batch with a before/after check; GitHub redirects the old URL. The PyPI package keeps the name windytranslate. · OWNER Windy Translate · ADDED 2026-11-06 · DUE none (PARKED, Wave 1) · STATUS PARKED 2026-11-17: the 2026-11-18 window was cancelled before anything ran; 2026-12-22: waiting on Windy Git for a minute after the WED 12-23 cut (asked 2026-12-22T19:52Z; no GO needed since doctrine 06) · SOURCE owner decision 2026-11-06
 
 ## Waiting on
 
-- [ ] A public "Windy Translate" tile in the Windy Fly apps (badge: developer) linking to windytranslate.com, the developer side that this package belongs to; nothing changes here for it; done when the tile is live · OWNER the Windy Fly app teams · ADDED 2026-11-06 · DUE none · STATUS waiting on the app teams · SOURCE owner decision 2026-11-06
+- [ ] A public "Windy Translate" tile in the Windy Fly apps (badge: developer) linking to windytranslate.com, the developer side that this package belongs to; nothing changes here for it; done when the tile is live · OWNER the Windy Fly app teams · ADDED 2026-11-06 · DUE none · STATUS built in both apps (read 2026-12-22); left: see it on a real phone · SOURCE owner decision 2026-11-06
 
 ## Later
 
