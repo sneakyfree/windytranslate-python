@@ -72,9 +72,11 @@ def catalogue(url: str = MANIFEST_URL, data: Optional[dict] = None, refresh: boo
 def candidates(src: str, tgt: str, models: Optional[list] = None, library: Optional[str] = None) -> list:
     """Translation models covering src -> tgt, best measured chrF++ first; unscored
     after them; known-defect models are left out, and so are duplicate copies."""
+    # Some catalogue codes are written in capitals (de -> ZH), so both sides are compared in small letters.
     src, tgt = src.lower(), tgt.lower()
+    covers = lambda codes, code: any(c.lower() == code for c in codes)
     models = catalogue() if models is None else models
-    hits = [m for m in models if m.task == "translation" and src in m.src_langs and tgt in m.tgt_langs
+    hits = [m for m in models if m.task == "translation" and covers(m.src_langs, src) and covers(m.tgt_langs, tgt)
             and not m.defect and not m.duplicate_of and (library is None or m.library == library)]
     return sorted(hits, key=lambda m: (m.chrf is None, -(m.chrf or 0.0), m.multi_target))
 

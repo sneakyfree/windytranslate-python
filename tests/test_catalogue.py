@@ -51,6 +51,11 @@ class Catalogue(unittest.TestCase):
             wt.find("en", "ja", self.models)
         self.assertNotIn("translate-en-de-copy", [m.id for m in wt.candidates("en", "de", self.models)])
 
+    def test_code_case_does_not_matter(self):
+        models = wt.catalogue(data={"models": [{"id": "translate-de-ZH", "repo": "r", "task": "translation", "src": "de", "tgt": "ZH"}]})
+        for tgt in ("zh", "ZH"):
+            self.assertEqual(wt.find("DE", tgt, models).id, "translate-de-ZH")
+
     def test_missing_pair_raises(self):
         with self.assertRaises(LookupError):
             wt.find("en", "xx", self.models)
