@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import warnings
 from typing import Optional
 
 from .catalogue import find
@@ -14,12 +15,19 @@ def sentences(text: str) -> list:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", text.strip()) if s.strip()]
 
 
+def unreadable(tok, parts: list) -> str:
+    """The pieces of `parts` this model's vocabulary lacks (often @, €, emoji), each once, with spaces between."""
+    pieces = [t for p in parts for t in tok.tokenize(p) if tok.convert_tokens_to_ids(t) == tok.unk_token_id]
+    return " ".join(dict.fromkeys(t.replace("\u2581", "") for t in pieces))
+
+
 _loaded: dict = {}
 
 
 def translate(text: str, src: str, tgt: str, repo: Optional[str] = None, num_beams: int = 4) -> str:
     """Translate locally with the best transformers model for src -> tgt (or `repo`).
-    Line breaks are kept; each line is translated sentence by sentence."""
+    Line breaks are kept; each line is translated sentence by sentence. Warns (UserWarning) when the text
+    has characters this model cannot read: they are missing or wrong in the translation."""
     try:
         from transformers import MarianMTModel, MarianTokenizer
     except ImportError as e:  # pragma: no cover
@@ -42,6 +50,9 @@ def translate(text: str, src: str, tgt: str, repo: Optional[str] = None, num_bea
         if not parts:
             out_lines.append(line)
             continue
+        lost = unreadable(tok, parts)
+        if lost:
+            warnings.warn(f"{repo} cannot read: {lost}. Check the translation: they may be missing from it.", stacklevel=2)
         batch = tok(parts, return_tensors="pt", padding=True)
         gen = model.generate(**batch, num_beams=num_beams, max_new_tokens=256)
         out_lines.append(" ".join(tok.batch_decode(gen, skip_special_tokens=True)))

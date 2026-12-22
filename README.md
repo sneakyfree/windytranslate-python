@@ -35,6 +35,8 @@ windytranslate translate en fr "Where is the train station?"
   review). See [windytranslate.com/licensing](https://windytranslate.com/licensing).
 - Text is translated sentence by sentence: small pair models drop or invent
   sentences when a paragraph is one input.
+- Some models have no `@`, `€`, `£`, `=` or emoji, so an e-mail address or a price can come back wrong. `translate`
+  gives a `UserWarning` that names the characters; put those parts back yourself.
 - Everything runs on your machine after the model download. No key, no account.
 
 This package's code is Apache-2.0. A hosted API is planned and not live yet:

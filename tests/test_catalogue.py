@@ -63,6 +63,16 @@ class Catalogue(unittest.TestCase):
     def test_speech_models_are_not_translation_candidates(self):
         self.assertTrue(all(m.task == "translation" for m in wt.candidates("en", "de", self.models)))
 
+    def test_characters_a_model_cannot_read_are_named(self):
+        from windytranslate.local import unreadable
+
+        class Tok:
+            unk_token_id = 1
+            def tokenize(self, t): return ["\u2581" + w if w.isalpha() else w for w in t.split()]
+            def convert_tokens_to_ids(self, t): return 1 if t in ("@", "€") else 7
+        self.assertEqual(unreadable(Tok(), ["ana @ home", "pay € now @ once"]), "@ €")
+        self.assertEqual(unreadable(Tok(), ["all fine"]), "")
+
     def test_sentence_split(self):
         from windytranslate.local import sentences
         self.assertEqual(sentences("Hi there. Where is it? 駅はどこ？はい。"), ["Hi there.", "Where is it?", "駅はどこ？", "はい。"])
