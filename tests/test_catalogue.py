@@ -92,6 +92,17 @@ class Catalogue(unittest.TestCase):
             self.assertEqual(" ".join(got), text.strip())
         self.assertEqual(len(sentences("x" * 3000)), 1)  # no place to cut: as it is
 
+    def test_a_number_a_time_or_a_link_is_never_cut(self):
+        from windytranslate.local import sentences
+        for middle in ("1,083 dollars", "10:30", "3,5 percent", "https://example.com/a,b", "1 000 euros", "5 kg", "+49 30 5550 1237", "12;30"):
+            for before in (380, 395, 400, 405, 420):
+                word = "ab" * 9 + " "
+                text = (word * 60)[:before].strip() + " " + middle + " " + (word * 60)[:before].strip()
+                got = sentences(text)
+                self.assertGreater(len(got), 1)
+                self.assertTrue(any(middle in g for g in got), (middle, got))
+                self.assertEqual(" ".join(got), text)
+
     def test_sentence_split(self):
         from windytranslate.local import sentences
         self.assertEqual(sentences("Hi there. Where is it? 駅はどこ？はい。"), ["Hi there.", "Where is it?", "駅はどこ？", "はい。"])
