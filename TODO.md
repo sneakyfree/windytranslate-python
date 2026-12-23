@@ -13,15 +13,12 @@ The owner's gates before any big marketing push, in order: (1) the owner and a f
 
 Honest state (2026-11-09): version 0.1.0 is on PyPI (published 2026-10-01; its source matches main). It lists open models from the windytranslate.com catalogue and runs them locally. No release is planned right now. Publishing is manual only (release.yml, run by hand from a v* tag).
 
-- [ ] Rename this repo windytranslate-python -> windy-translate-python (repos named like their team): first count every reference to the old name (CI lists, scripts, site links, uptime checks, docs), then rename in a planned batch with a before/after check; GitHub redirects the old URL. The PyPI package keeps the name windytranslate. · OWNER Windy Translate · ADDED 2026-11-06 · DUE none (PARKED, Wave 1) · STATUS PARKED 2026-11-17: the 2026-11-18 window was cancelled before anything ran; 2026-12-22: waiting on Windy Git for a minute after the WED 12-23 cut (asked 2026-12-22T19:52Z; no GO needed since doctrine 06) · SOURCE owner decision 2026-11-06
 
 ## Waiting on
 
-- [ ] A public "Windy Translate" tile in the Windy Fly apps (badge: developer) linking to windytranslate.com, the developer side that this package belongs to; nothing changes here for it; done when the tile is live · OWNER the Windy Fly app teams · ADDED 2026-11-06 · DUE none · STATUS built in both apps (read 2026-12-22); left: see it on a real phone · SOURCE owner decision 2026-11-06
 
 ## Later
 
-- [ ] A client for a hosted Windy Translate API; the hosted developer API does not exist yet · OWNER Windy Translate · ADDED 2026-11-04 · DUE none · STATUS later · SOURCE TODO.md 2026-11-04
 
 ## Branches
 
@@ -31,6 +28,9 @@ Gone, each tip kept by a tag: ci/tests-on-every-pr (#1) -> archive/ci-tests-on-e
 
 ## Done (last 30 days)
 
+- [x] STRUCK: Rename this repo windytranslate-python -> windy-translate-python (repos named like their team): first count every reference to the old name (CI lists, scripts, site links, uptime checks, docs), then rename in a planned batch with a before/after check; GitHub redirects the old URL. The PyPI package keeps the name windytranslate. · OWNER Windy Translate · ADDED 2026-11-06 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise · SOURCE owner decision 2026-11-06
+- [x] STRUCK: A public "Windy Translate" tile in the Windy Fly apps (badge: developer) linking to windytranslate.com, the developer side that this package belongs to; nothing changes here for it; done when the tile is live · OWNER the Windy Fly app teams · ADDED 2026-11-06 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise · SOURCE owner decision 2026-11-06
+- [x] STRUCK: A client for a hosted Windy Translate API; the hosted developer API does not exist yet · OWNER Windy Translate · ADDED 2026-11-04 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise ("Developer API") · SOURCE TODO.md 2026-11-04
 - [x] Catch-up TODO PR merged to main (the we-are-live line, the gates, the line standard) · OWNER Windy Translate · ADDED 2026-11-06 · DONE 2026-11-07 · PROOF #4 5033da66
 - [x] Deleted the merged branch docs/todo-compress-20261104 (#3) after the tip check · OWNER Windy Translate · ADDED 2026-11-07 · DONE by 2026-11-09 (tag dated 2026-11-07) · PROOF tag archive/docs-todo-compress-20261104-20261107 = #3 head 791e30cd; branch absent on origin (read 2026-11-09)
 - [x] TODO.md re-dated · OWNER Windy Translate · ADDED 2026-11-04 · DONE 2026-11-05 · PROOF #3 840732a1
