@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 MANIFEST_URL = "https://windytranslate.com/models.json"
-USER_AGENT = "windytranslate-python/0.1.0"
+USER_AGENT = "windytranslate-python/0.1.1"
 _cache: dict = {}
 
 
