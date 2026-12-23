@@ -77,7 +77,7 @@ class Catalogue(unittest.TestCase):
         from windytranslate.local import sentences
         for text, want in [
             ("Dr. Silva is here. Ask her.", ["Dr. Silva is here.", "Ask her."]), ("J. R. Smith came. He left.", ["J. R. Smith came.", "He left."]),
-            ("Der Unterricht fällt ab der 4. Stunde aus. Danke.", ["Der Unterricht fällt ab der 4. Stunde aus.", "Danke."]), ("I am 5. He is 6.", ["I am 5.", "He is 6."]),
+            ("Der Unterricht fällt ab der 4. Stunde aus. Danke.", ["Der Unterricht fällt ab der 4. Stunde aus.", "Danke."]), ("Wir landen am 14. Kannst du uns abholen?", ["Wir landen am 14.", "Kannst du uns abholen?"]), ("I am 5. He is 6.", ["I am 5.", "He is 6."]),
             ("Am 3. Oktober ist Feiertag. Alles ist zu.", ["Am 3. Oktober ist Feiertag.", "Alles ist zu."]), ("1. Open the app.", ["1. Open the app."]),
             ("I have 5. He has 6.", ["I have 5.", "He has 6."]), ("In the U.S. Army. It was cold.", ["In the U.S. Army.", "It was cold."]),
             ("Milk, eggs, etc. Then go home.", ["Milk, eggs, etc.", "Then go home."]), ("O Sr. Coelho saiu.", ["O Sr. Coelho saiu."]),
