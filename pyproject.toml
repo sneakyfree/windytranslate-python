@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "windytranslate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find, license-check and run Windstorm Labs' open translation and speech models (windytranslate.com)."
 readme = "README.md"
 license = "Apache-2.0"
@@ -20,8 +20,12 @@ classifiers = [
 dependencies = []  # the catalogue client is standard library only
 
 [project.optional-dependencies]
-local = ["transformers>=4.40,<5", "sentencepiece", "sacremoses", "torch"]
-test = ["pyyaml==6.0.2"]  # tests/test_ci_workflows.py parses the CI workflows
+local = [
+  "transformers>=4.40,<5", "sentencepiece", "sacremoses", "torch",
+  # The last torch for Intel Macs (2.2.2) was built for NumPy 1; with NumPy 2 every call prints a page of warnings.
+  "numpy<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+test = ["pyyaml==6.0.2", "hatchling==1.27.0"]  # test_ci_workflows.py parses the CI workflows; test_packages.py builds both packages
 
 [project.urls]
 Homepage = "https://windytranslate.com"
@@ -31,6 +35,10 @@ Source = "https://github.com/sneakyfree/windytranslate-python"
 
 [project.scripts]
 windytranslate = "windytranslate.cli:main"
+
+# Published for good: only these. Without this list TODO.md and CLAUDE.md, our own notes, would go to PyPI too.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/windytranslate", "tests/test_catalogue.py", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/windytranslate"]

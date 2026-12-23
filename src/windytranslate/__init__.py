@@ -14,4 +14,4 @@ from .catalogue import Model, catalogue, candidates, find
 from .local import translate
 
 __all__ = ["Model", "catalogue", "candidates", "find", "translate"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

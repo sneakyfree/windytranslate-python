@@ -73,6 +73,36 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(unreadable(Tok(), ["ana @ home", "pay € now @ once"]), "@ €")
         self.assertEqual(unreadable(Tok(), ["all fine"]), "")
 
+    def test_a_title_a_date_or_an_initial_ends_no_sentence(self):
+        from windytranslate.local import sentences
+        for text, want in [
+            ("Dr. Silva is here. Ask her.", ["Dr. Silva is here.", "Ask her."]), ("J. R. Smith came. He left.", ["J. R. Smith came.", "He left."]),
+            ("Am 3. Oktober ist Feiertag. Alles ist zu.", ["Am 3. Oktober ist Feiertag.", "Alles ist zu."]), ("1. Open the app.", ["1. Open the app."]),
+            ("I have 5. He has 6.", ["I have 5.", "He has 6."]), ("In the U.S. Army. It was cold.", ["In the U.S. Army.", "It was cold."]),
+            ("Milk, eggs, etc. Then go home.", ["Milk, eggs, etc.", "Then go home."]), ("O Sr. Coelho saiu.", ["O Sr. Coelho saiu."]),
+        ]:
+            self.assertEqual(sentences(text), want)
+
+    def test_a_very_long_sentence_is_cut_and_nothing_is_lost(self):
+        # Dictated text has no marks: 1,083 characters in one piece came back as 338, without a warning.
+        from windytranslate.local import LONGEST, sentences
+        for text in ("so I went to the shop and bought apples and my sister called and told me the train was late " * 30, "word " * 500, "one thing, " * 200, "x" * 300 + " " + "y" * 300):
+            got = sentences(text)
+            self.assertLessEqual(max(map(len, got)), LONGEST)
+            self.assertEqual(" ".join(got), text.strip())
+        self.assertEqual(len(sentences("x" * 3000)), 1)  # no place to cut: as it is
+
+    def test_a_number_a_time_or_a_link_is_never_cut(self):
+        from windytranslate.local import sentences
+        for middle in ("1,083 dollars", "10:30", "3,5 percent", "https://example.com/a,b", "1 000 euros", "5 kg", "+49 30 5550 1237", "12;30"):
+            for before in (380, 395, 400, 405, 420):
+                word = "ab" * 9 + " "
+                text = (word * 60)[:before].strip() + " " + middle + " " + (word * 60)[:before].strip()
+                got = sentences(text)
+                self.assertGreater(len(got), 1)
+                self.assertTrue(any(middle in g for g in got), (middle, got))
+                self.assertEqual(" ".join(got), text)
+
     def test_sentence_split(self):
         from windytranslate.local import sentences
         self.assertEqual(sentences("Hi there. Where is it? 駅はどこ？はい。"), ["Hi there.", "Where is it?", "駅はどこ？", "はい。"])

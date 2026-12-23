@@ -1,8 +1,18 @@
 """windytranslate find en sw [--all] [--notice] | windytranslate translate en fr "text" """
 import argparse
+import os
 import sys
 
 from .catalogue import candidates
+
+
+def _any_letter(stream) -> None:
+    """Windows writes a file or a pipe in a Western code page: a Russian or Greek answer would stop the program there."""
+    if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+        if stream.isatty() or os.environ.get("PYTHONIOENCODING"):
+            stream.reconfigure(errors="replace")
+        else:
+            stream.reconfigure(encoding="utf-8")
 
 
 def _describe(m) -> str:
@@ -21,6 +31,17 @@ def main(argv=None) -> int:
     t = sub.add_parser("translate", help='translate locally (pip install "windytranslate[local]")')
     t.add_argument("src"); t.add_argument("tgt"); t.add_argument("text", nargs="+")
     a = ap.parse_args(argv)
+    _any_letter(sys.stdout)
+    _any_letter(sys.stderr)
+    try:
+        return _run(a)
+    except (ImportError, LookupError, ValueError, OSError) as e:   # one line a person can act on, no traceback
+        why = f"cannot reach the catalogue or the model ({e})" if isinstance(e, OSError) else str(e)
+        print(f"windytranslate: {why}", file=sys.stderr)
+        return 1
+
+
+def _run(a) -> int:
     if a.cmd == "find":
         found = candidates(a.src, a.tgt)
         if not found:

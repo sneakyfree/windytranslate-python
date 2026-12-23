@@ -11,7 +11,9 @@ The owner's gates before any big marketing push, in order: (1) the owner and a f
 
 ## Now
 
-Honest state (2026-11-09): version 0.1.0 is on PyPI (published 2026-10-01; its source matches main). It lists open models from the windytranslate.com catalogue and runs them locally. No release is planned right now. Publishing is manual only (release.yml, run by hand from a v* tag).
+- [ ] Publish 0.1.1 to PyPI · OWNER Windy Translate · ADDED 2026-12-23 · STATUS ready; waits for Windy Boss's go, then Windy Git's one-job runner · SOURCE Mac stranger run 2026-12-23
+
+Honest state (2026-12-23): version 0.1.0 is on PyPI (published 2026-10-01). Main is 0.1.1, not published: it finds codes in capitals (#13), warns about characters a model cannot read (#15), and keeps Intel Macs on NumPy 1. The PyPI page of 0.1.0 still calls the hosted API "early access, free in beta"; there is no such API, and only a release corrects that page. Publishing is manual only (release.yml, run by hand from a v* tag).
 
 
 ## Waiting on
