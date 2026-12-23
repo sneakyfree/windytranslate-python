@@ -73,6 +73,16 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(unreadable(Tok(), ["ana @ home", "pay € now @ once"]), "@ €")
         self.assertEqual(unreadable(Tok(), ["all fine"]), "")
 
+    def test_a_title_a_date_or_an_initial_ends_no_sentence(self):
+        from windytranslate.local import sentences
+        for text, want in [
+            ("Dr. Silva is here. Ask her.", ["Dr. Silva is here.", "Ask her."]), ("J. R. Smith came. He left.", ["J. R. Smith came.", "He left."]),
+            ("Am 3. Oktober ist Feiertag. Alles ist zu.", ["Am 3. Oktober ist Feiertag.", "Alles ist zu."]), ("1. Open the app.", ["1. Open the app."]),
+            ("I have 5. He has 6.", ["I have 5.", "He has 6."]), ("In the U.S. Army. It was cold.", ["In the U.S. Army.", "It was cold."]),
+            ("Milk, eggs, etc. Then go home.", ["Milk, eggs, etc.", "Then go home."]), ("O Sr. Coelho saiu.", ["O Sr. Coelho saiu."]),
+        ]:
+            self.assertEqual(sentences(text), want)
+
     def test_sentence_split(self):
         from windytranslate.local import sentences
         self.assertEqual(sentences("Hi there. Where is it? 駅はどこ？はい。"), ["Hi there.", "Where is it?", "駅はどこ？", "はい。"])

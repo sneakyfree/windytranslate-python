@@ -8,11 +8,28 @@ from typing import Optional
 from .catalogue import find
 
 
+# A full stop that ends no sentence: a title or short form, an initial ("J. Smith"), a list number, a German date ("3. Oktober").
+SHORT = re.compile(r"(?:^|[\s(\"'«„“¿¡])(?:[Mm]rs?|[Mm]s|[Dd]ra?|[Pp]rof|[Ss]ra?|[Ss]rta|[Ss]t|[Mm]me|[Mm]lle|vs|bzw|ca|[Nn]r|approx|[Ff]ig|[^\W\d_a-zà-ÿ]|(?:[^\W\d_]\.)+[^\W\d_])\.$|^\d{1,3}\.$")
+DAY = re.compile(r"(?:^|\s)\d{1,2}\.$")
+MONTH = re.compile(r"(?:Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b")
+
+
+def _join_short(parts):
+    """Pieces cut after "Dr." or "3." are put back together; small models translate "Dr." alone into nonsense."""
+    out = []
+    for p in parts:
+        if out and (SHORT.search(out[-1]) or DAY.search(out[-1]) and MONTH.match(p)):
+            out[-1] += " " + p
+        else:
+            out.append(p)
+    return out
+
+
 def sentences(text: str) -> list:
     """Split on sentence-ending punctuation: small pair models drop or invent
     sentences when given a whole paragraph as one input."""
     # Latin-style ends need whitespace after them; CJK full-width ends don't.
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", text.strip()) if s.strip()]
+    return _join_short([s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", text.strip()) if s.strip()])
 
 
 def unreadable(tok, parts: list) -> str:
