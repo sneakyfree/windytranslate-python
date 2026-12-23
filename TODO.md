@@ -11,9 +11,9 @@ The owner's gates before any big marketing push, in order: (1) the owner and a f
 
 ## Now
 
-- [ ] Publish 0.1.1 to PyPI · OWNER Windy Translate · ADDED 2026-12-23 · STATUS ready; waits for Windy Boss's go, then Windy Git's one-job runner · SOURCE Mac stranger run 2026-12-23
+- [ ] Allow this repo to publish by itself on PyPI (trusted publisher; owner sneakyfree, workflow release.yml, environment pypi, for the old and the new repo name) · OWNER Grant (Pit Board A1) · ADDED 2026-12-23 · DUE none, after the rename of MON 2026-12-28 · STATUS can wait; until then a release goes up by hand on Windy Boss's go · SOURCE refused run 51268391115
 
-Honest state (2026-12-23): version 0.1.0 is on PyPI (published 2026-10-01). Main is 0.1.1, not published: it finds codes in capitals (#13), warns about characters a model cannot read (#15), and keeps Intel Macs on NumPy 1. The PyPI page of 0.1.0 still calls the hosted API "early access, free in beta"; there is no such API, and only a release corrects that page. Publishing is manual only (release.yml, run by hand from a v* tag).
+Honest state (2026-12-23): version 0.1.1 is on PyPI (published 2026-12-23 07:20Z from tag v0.1.1), run as a newcomer on Linux, a Mac and Windows. Main is ahead of it by the German ordinals; no release is planned for that alone. Publishing is manual only.
 
 
 ## Waiting on
@@ -30,6 +30,7 @@ Gone, each tip kept by a tag: ci/tests-on-every-pr (#1) -> archive/ci-tests-on-e
 
 ## Done (last 30 days)
 
+- [x] Publish 0.1.1 to PyPI · OWNER Windy Translate · ADDED 2026-12-23 · DONE 2026-12-23 · PROOF pypi.org/project/windytranslate/0.1.1, both sha256 read back equal, newcomer runs on Linux, M4 Mac and Windows 11
 - [x] STRUCK: Rename this repo windytranslate-python -> windy-translate-python (repos named like their team): first count every reference to the old name (CI lists, scripts, site links, uptime checks, docs), then rename in a planned batch with a before/after check; GitHub redirects the old URL. The PyPI package keeps the name windytranslate. · OWNER Windy Translate · ADDED 2026-11-06 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise · SOURCE owner decision 2026-11-06
 - [x] STRUCK: A public "Windy Translate" tile in the Windy Fly apps (badge: developer) linking to windytranslate.com, the developer side that this package belongs to; nothing changes here for it; done when the tile is live · OWNER the Windy Fly app teams · ADDED 2026-11-06 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise · SOURCE owner decision 2026-11-06
 - [x] STRUCK: A client for a hosted Windy Translate API; the hosted developer API does not exist yet · OWNER Windy Translate · ADDED 2026-11-04 · STRUCK 2026-12-22 · PROOF tracked once, in windy-translate TODO.md; one row a promise ("Developer API") · SOURCE TODO.md 2026-11-04
