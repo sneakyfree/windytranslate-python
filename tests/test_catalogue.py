@@ -83,6 +83,15 @@ class Catalogue(unittest.TestCase):
         ]:
             self.assertEqual(sentences(text), want)
 
+    def test_a_very_long_sentence_is_cut_and_nothing_is_lost(self):
+        # Dictated text has no marks: 1,083 characters in one piece came back as 338, without a warning.
+        from windytranslate.local import LONGEST, sentences
+        for text in ("so I went to the shop and bought apples and my sister called and told me the train was late " * 30, "word " * 500, "one thing, " * 200, "x" * 300 + " " + "y" * 300):
+            got = sentences(text)
+            self.assertLessEqual(max(map(len, got)), LONGEST)
+            self.assertEqual(" ".join(got), text.strip())
+        self.assertEqual(len(sentences("x" * 3000)), 1)  # no place to cut: as it is
+
     def test_sentence_split(self):
         from windytranslate.local import sentences
         self.assertEqual(sentences("Hi there. Where is it? 駅はどこ？はい。"), ["Hi there.", "Where is it?", "駅はどこ？", "はい。"])
